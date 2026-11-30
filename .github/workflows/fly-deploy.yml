@@ -16,7 +16,8 @@ jobs:
 
       - name: Create app & volume if missing
         run: |
-          flyctl status -a "$APP_NAME" >/dev/null 2>&1 || flyctl apps create "$APP_NAME" --org aarush-yadav-167
+          flyctl orgs list
+          flyctl status -a "$APP_NAME" >/dev/null 2>&1 || flyctl apps create "$APP_NAME" --org personal || flyctl apps create "$APP_NAME"
           flyctl volumes list -a "$APP_NAME" | grep -q peakcut_data || \
             flyctl volumes create peakcut_data -a "$APP_NAME" -r iad -s 5 --yes
 
