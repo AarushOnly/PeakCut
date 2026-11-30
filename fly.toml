@@ -1,0 +1,36 @@
+app = "peakcut-aarush-167"
+primary_region = "iad"
+
+[build]
+
+[env]
+  PEAKCUT_DATA = "/data"
+  PEAKCUT_HOST = "0.0.0.0"
+  PEAKCUT_PORT = "8765"
+  PEAKCUT_TRUST_PROXY = "1"
+  PEAKCUT_ACCOUNTS = "1"
+  PEAKCUT_PUBLIC_URL = "https://peakcut-aarush-167.fly.dev"
+  PEAKCUT_AI_PROVIDER = "gemini"
+  PEAKCUT_AI_MODELS = "gemini-2.5-flash"
+
+[mounts]
+  source = "peakcut_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8765
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "120s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"
